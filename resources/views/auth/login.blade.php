@@ -1,0 +1,72 @@
+<x-app-layout>
+    <div class="flex flex-col min-h-screen">
+        <!-- Main content -->
+        <main class="flex-grow flex flex-col justify-center items-center px-4">
+            <!-- Session Status -->
+            <x-auth-session-status class="mb-6" :status="session('status')" />
+
+            <!-- Guest message -->
+            <div class="max-w-md w-full mb-6 p-4 bg-blue-50 text-blue-800 rounded-md shadow-sm text-center">
+                {{ __('Ben je een klant? Dan hoef je geen account aan te maken. Je kunt de website gewoon gebruiken als gast om pakketten te boeken en contact met ons op te nemen.') }}
+            </div>
+
+            <form method="POST" action="{{ route('login') }}" class="w-full max-w-md bg-white p-8 rounded-2xl shadow-lg border-2 border-transparent hover:border-blue-700 transition-all duration-300">
+                @csrf
+
+                <!-- Email Address -->
+                <div class="mb-5">
+                    <x-input-label for="email" :value="__('Email')" class="block text-blue-800 mb-1" />
+                    <x-text-input
+                        id="email"
+                        class="block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition"
+                        type="email"
+                        name="email"
+                        :value="old('email')"
+                        required
+                        autofocus
+                        autocomplete="username" />
+                    <x-input-error :messages="$errors->get('email')" class="mt-1 text-sm text-red-600" />
+                </div>
+
+                <!-- Password -->
+                <div class="mb-5">
+                    <x-input-label for="password" :value="__('Password')" class="block text-blue-800 mb-1" />
+                    <x-text-input
+                        id="password"
+                        class="block w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-300 focus:border-blue-500 transition"
+                        type="password"
+                        name="password"
+                        required
+                        autocomplete="current-password" />
+                    <x-input-error :messages="$errors->get('password')" class="mt-1 text-sm text-red-600" />
+                </div>
+
+                <!-- Remember Me -->
+                <div class="mb-6">
+                    <label for="remember_me" class="inline-flex items-center cursor-pointer text-blue-800">
+                        <input
+                            id="remember_me"
+                            type="checkbox"
+                            name="remember"
+                            class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500 focus:ring-2" />
+                        <span class="ml-2 text-sm">{{ __('Remember me') }}</span>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    @if (Route::has('password.request'))
+                    <a
+                        href="{{ route('password.request') }}"
+                        class="text-sm text-blue-600 hover:text-blue-800 underline focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 rounded">
+                        {{ __('Forgot your password?') }}
+                    </a>
+                    @endif
+
+                    <x-primary-button class="ml-3 px-6 py-2 text-white bg-gradient-to-r from-blue-500 to-teal-400 hover:from-blue-600 hover:to-teal-500 focus:ring-4 focus:ring-blue-300 rounded-xl transition">
+                        {{ __('Log in') }}
+                    </x-primary-button>
+                </div>
+            </form>
+        </main>
+    </div>
+</x-app-layout>
